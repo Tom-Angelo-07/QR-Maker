@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>แปลงลิงก์ → QR Code</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- qrious (QR generator) จาก CDN (หรือดาวน์โหลดไฟล์เก็บไว้ในโปรเจกต์ได้) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js" defer></script>
+  <link rel="icon" type="image/png" href="qr-code.png">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="scene">
+    <header class="topbar">
+      <h1>🚀 Link → QR Maker</h1>
+      <p class="sub">แปลงลิงก์เป็น QR code — เก็บเป็น PNG หรือบันทึกลงเครื่อง</p>
+    </header>
+
+    <main class="card">
+      <form id="qrForm" onsubmit="return false;">
+        <label for="linkInput">วางลิงก์ที่นี่</label>
+        <input id="linkInput" type="url" placeholder="https://example.com หรือ พิมพ์ลิงก์ของคุณ" required autocomplete="off" />
+
+        <div class="row">
+          <button id="convertBtn" type="button" class="btn primary">แปลง link → QR code</button>
+          <button id="resetBtn" type="button" class="btn ghost">รีเซ็ต</button>
+        </div>
+
+        <div id="status" class="status">สถานะ: พร้อมใช้งาน</div>
+
+        <div class="qr-wrap">
+          <canvas id="qrCanvas" width="360" height="360" aria-hidden="true"></canvas>
+          <div id="qrPreview" class="qr-preview" aria-hidden="true"></div>
+        </div>
+
+        <div class="row actions" id="saveRow" style="display:none;">
+          <button id="saveBtn" type="button" class="btn success">บันทึก</button>
+          <button id="downloadBtn" type="button" class="btn outline">ดาวน์โหลด (สำรอง)</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="foot">
+      <small>ออกแบบ UI แนวอวกาศ • รองรับเดสก์ท็อป/มือถือ • File System API (เมื่อเบราว์เซอร์รองรับ)</small>
+    </footer>
+
+    <!-- modal popup -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div id="modalIcon" class="modal-icon">✅</div>
+        <div id="modalMessage" class="modal-message">สำเร็จ!</div>
+        <div class="modal-actions">
+          <button id="modalOk" class="btn primary">ตกลง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

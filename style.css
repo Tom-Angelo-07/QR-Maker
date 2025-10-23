@@ -1,0 +1,114 @@
+/* style.css - UI แนวอวกาศ (responsive) */
+:root{
+  --bg:#020214;
+  --card:#071028;
+  --accent:#6dd3ff;
+  --accent-2:#7a4bff;
+  --glow: 0 6px 24px rgba(122,75,255,0.14);
+  --glass: rgba(255,255,255,0.03);
+  --neon: 0 0 14px rgba(109,211,255,0.18), 0 0 36px rgba(122,75,255,0.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", Arial;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(122,75,255,0.08), transparent 8%),
+    radial-gradient(800px 400px at 90% 80%, rgba(109,211,255,0.04), transparent 12%),
+    linear-gradient(180deg, #000014 0%, var(--bg) 100%);
+  color:#e6f6ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+/* starfield */
+.scene::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255,255,255,0.06) 0 1px, transparent 1px),
+    radial-gradient(circle at 40% 20%, rgba(255,255,255,0.04) 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.03) 0 1px, transparent 1px);
+  opacity:0.6;
+  pointer-events:none;
+}
+
+/* card */
+.card{
+  width:100%;
+  max-width:820px;
+  padding:22px;
+  border-radius:18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: var(--glow);
+  border: 1px solid rgba(255,255,255,0.03);
+  backdrop-filter: blur(6px);
+}
+
+/* top */
+.topbar{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.topbar h1{font-size:20px;margin:0;letter-spacing:0.6px}
+.topbar .sub{opacity:0.7;margin:0;font-size:13px}
+
+/* form elements */
+label{font-size:13px;opacity:0.9}
+input[type="url"]{
+  width:100%;
+  padding:12px 14px;
+  margin:8px 0 12px 0;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.04);
+  border-radius:10px;
+  color:#eaffff;
+  font-size:14px;
+  outline:none;
+}
+input[type="url"]::placeholder{color:rgba(255,255,255,0.35)}
+
+/* buttons */
+.row{display:flex;gap:10px;align-items:center}
+.btn{
+  padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600;
+  box-shadow:none;
+}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021;box-shadow:var(--neon)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#dff}
+.btn.success{background:linear-gradient(90deg,#7af57a,#3bd26d);color:#022}
+.btn.outline{background:transparent;border:1px dashed rgba(255,255,255,0.06)}
+
+/* status */
+.status{margin-top:10px;padding:10px;background:rgba(255,255,255,0.02);border-radius:8px;font-size:13px;color:rgba(230,246,255,0.9)}
+
+/* QR area */
+.qr-wrap{display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap}
+canvas#qrCanvas{background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+.qr-preview{display:none;max-width:360px;max-height:360px;border-radius:8px;overflow:hidden;background:#fff}
+
+.actions{margin-top:12px}
+
+/* footer */
+.foot{margin-top:14px;text-align:center;opacity:0.6;font-size:12px}
+
+/* modal */
+.modal{
+  position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(0deg, rgba(2,2,20,0.65), rgba(2,2,20,0.65));
+  visibility:hidden;opacity:0;transition:all 160ms ease;
+}
+.modal[aria-hidden="false"]{visibility:visible;opacity:1}
+.modal-card{background:linear-gradient(180deg,#071428,#0b1b34);padding:20px;border-radius:12px;min-width:260px;text-align:center;border:1px solid rgba(255,255,255,0.03)}
+.modal-icon{font-size:36px;margin-bottom:8px}
+.modal-message{font-weight:700;margin-bottom:12px}
+.modal-actions{display:flex;justify-content:center;gap:10px}
+
+/* responsive */
+@media (max-width:640px){
+  .card{padding:16px}
+  .qr-wrap{justify-content:center}
+  canvas#qrCanvas{width:82vw;height:82vw}
+}
